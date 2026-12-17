@@ -106,6 +106,10 @@ TARGET_KERNEL_CONFIG := \
     vendor/parrot_GKI.config \
     vendor/sony/columbia.config
 
+# Local kernel options (user namespaces, no IKHEADERS) live in a fragment so
+# the kernel repo stays clean across repo sync.
+TARGET_KERNEL_CONFIG_EXT := $(DEVICE_PATH)/configs/kernel.config
+
 # The device trees are built from source too, from kernel/sony/sm6450-devicetrees
 # (Sony's copyleft device tree release), which the kernel picks up through
 # arch/arm64/boot/dts/vendor. The build compiles the base DTBs and the board and
